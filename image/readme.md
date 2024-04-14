@@ -20,3 +20,35 @@ Not only server - js runtime, utlitty scripts, build tools
 - node
 
 Javascript Basics
+# methods for server creation
+```
+// creating a server
+// const http = require ('./http.js')
+
+const http = require ('http')
+
+function rqListner(req,res){   
+
+}
+//run for every request
+
+http.createServer(rqListner) 
+
+http.createServer(function(req,res){
+
+})
+
+const server = http.createServer((req,res)=>{
+    console.log(req)
+
+})
+
+server.listen(3000); //keep listening : ongoing loopign process
+
+```
+
+
+## lifecycle
+![alt text](image-1.png)
+
+![alt text](image-2.png)
