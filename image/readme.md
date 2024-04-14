@@ -52,3 +52,26 @@ server.listen(3000); //keep listening : ongoing loopign process
 ![alt text](image-1.png)
 
 ![alt text](image-2.png)
+
+# Event Loop
+![alt text](image-3.png)
+![alt text](image-4.png)
+
+Official Node.js Docs: https://nodejs.org/en/docs/guides/
+
+Full Node.js Reference (for all core modules): https://nodejs.org/dist/latest/docs/api/
+
+More about the Node.js Event Loop: https://nodejs.org/en/docs/guides/event-loop-timers-and-nexttick/
+
+Blocking and Non-Blocking Code: https://nodejs.org/en/docs/guides/dont-block-the-event-loop/
+
+
+Attached, you find the source code for this section.
+
+When using my source code, make sure to run npm install in the extracted folder!
+
+Useful resources:
+
+More on debugging Node.js: https://nodejs.org/en/docs/guides/debugging-getting-started/
+
+Debugging Node in Visual Studio Code: https://code.visualstudio.com/docs/nodejs/nodejs-debugging
