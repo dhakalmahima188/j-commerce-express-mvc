@@ -3,17 +3,16 @@ const bodyParser = require('body-parser')
 
 const app = express()
 const adminRoutes=require('./routes/admin.js')
+const shopRoutes=require('./routes/shop.js')
 
 app.use(bodyParser.urlencoded({ extended:true}))
 
 app.use('/admin',adminRoutes)
+app.use('/',shopRoutes)
 
 
  
-app.get('/',(req,res,next)=>{
-    console.log("here at app2")
-    res.send('Hello HOme Page dhakal')
-    })
+
 
 app.use((req,res,next)=>{
 
@@ -24,4 +23,4 @@ app.use((req,res,next)=>{
 
 
 
-app.listen(3000)
+app.listen(3011)

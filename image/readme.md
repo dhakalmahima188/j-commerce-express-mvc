@@ -98,3 +98,9 @@ app.use((req,res,next)=>{
 app.listen(3000)
 
 ```
+
+# kill port
+```bash
+lsof -i :3000
+kill -9 <PID>
+```
