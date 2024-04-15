@@ -75,3 +75,26 @@ Useful resources:
 More on debugging Node.js: https://nodejs.org/en/docs/guides/debugging-getting-started/
 
 Debugging Node in Visual Studio Code: https://code.visualstudio.com/docs/nodejs/nodejs-debugging
+
+```c
+const express = require('express')
+
+const app = express()
+
+//middlewares
+app.use((req,res,next)=>{
+    console.log("here at app")
+    next() //next middleware cha bhane pathaidincha
+
+})
+
+
+app.use((req,res,next)=>{
+    console.log("here at app2")
+    res.send('mahima dhakal')
+})
+
+
+app.listen(3000)
+
+```
