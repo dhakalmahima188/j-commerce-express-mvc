@@ -1,15 +1,27 @@
 const express = require('express')
 const bodyParser = require('body-parser')
+const path = require('path')
+const exphbs=require('express-handlebars')
 
 const app = express()
+
+// app.set('view engine','pug') 
+app.engine('hbs', exphbs({  extname: '.hbs' }));
+app.set('view engine','hbs') 
+app.set('views','views') 
+
+
 const adminRoutes=require('./routes/admin.js')
-const shopRoutes=require('./routes/shop.js')
+const userRoutes=require('./routes/user.js')
+console.log(adminRoutes.users)
+
 
 app.use(bodyParser.urlencoded({ extended:true}))
 
-app.use('/admin',adminRoutes)
-app.use('/',shopRoutes)
-
+app.use('/admin',adminRoutes.router)
+app.use('/',userRoutes)
+app.use(express.static(path.join(__dirname,'public')))
+ 
 
  
 
@@ -23,4 +35,4 @@ app.use((req,res,next)=>{
 
 
 
-app.listen(3011)
+app.listen(8081)

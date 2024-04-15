@@ -104,3 +104,5 @@ app.listen(3000)
 lsof -i :3000
 kill -9 <PID>
 ```
+
+ https://pugjs.org/api/getting-started.html

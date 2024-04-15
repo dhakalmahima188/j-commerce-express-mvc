@@ -1,0 +1,25 @@
+doctype html
+html(lang="en")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport", content="width=device-width, initial-scale=1.0")
+        title user
+        link(rel="stylesheet", href="/main.css")
+    body 
+         header 
+            nav 
+                ul 
+                    li 
+                        a.active(href="/") User 
+                    li 
+                        a(href="/admin/add") ADD
+
+
+         main
+            if data.length > 0  
+                    h3 #{data}             
+                    each product in data                       
+                                h2 #{product}
+                           
+            else
+                h1 No Products
