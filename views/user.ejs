@@ -1,0 +1,31 @@
+<%- include('includes/head.ejs') %> 
+<!-- use - to inclde as html -->
+<body>
+    <header>
+        <nav>
+            <ul>
+                <li><a href='/'>User</a></li>
+                <li><a href='/admin/add'>Add User</a></li>
+            </ul>
+        </nav>
+    </header>
+   <main>
+    <h1>List</h1>
+
+    <%= data %>
+    <ul>
+    <% data.forEach(function(item) { %>        
+      <li><%= item %></li>
+    <% }); %>
+    </ul>
+    
+    <!-- <%= data %>
+    <ul>
+    <% for ( let item of data) { %>        
+      <li>HEre: <%= item %></li>
+    <% }; %>
+    </ul>
+     -->
+   </main>
+</body>
+</html>

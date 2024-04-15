@@ -6,8 +6,9 @@ const exphbs=require('express-handlebars')
 const app = express()
 
 // app.set('view engine','pug') 
-app.engine('hbs', exphbs({  extname: '.hbs' }));
-app.set('view engine','hbs') 
+// app.engine('hbs', exphbs({  extname: '.hbs' }));
+
+app.set('view engine','ejs') 
 app.set('views','views') 
 
 
