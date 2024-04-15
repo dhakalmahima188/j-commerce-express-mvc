@@ -19,7 +19,7 @@ console.log(adminRoutes.users)
 
 app.use(bodyParser.urlencoded({ extended:true}))
 
-app.use('/admin',adminRoutes.router)
+app.use('/admin',adminRoutes)
 app.use('/',userRoutes)
 app.use(express.static(path.join(__dirname,'public')))
  
