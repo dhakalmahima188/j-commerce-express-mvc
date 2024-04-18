@@ -15,16 +15,11 @@ app.set('views','views')
 const adminRoutes=require('./routes/admin.js')
 const userRoutes=require('./routes/user.js')
 console.log(adminRoutes.users)
-
-
 app.use(bodyParser.urlencoded({ extended:true}))
 
 app.use('/admin',adminRoutes)
 app.use('/',userRoutes)
 app.use(express.static(path.join(__dirname,'public')))
- 
-
- 
 
 
 app.use((req,res,next)=>{
@@ -36,4 +31,4 @@ app.use((req,res,next)=>{
 
 
 
-app.listen(8081)
+app.listen(9002)

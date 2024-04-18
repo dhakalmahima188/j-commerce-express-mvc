@@ -1,5 +1,5 @@
 
-
+const Product=require('../models/product')
 
 
 exports.getAddProduct=(req,res)=>{  
@@ -14,11 +14,14 @@ exports.getAddProduct=(req,res)=>{
 }
 
 exports.PostAddProduct=(req,res)=>{
+    const product = new Product(req.body.username)
+    product.save()
+    console.log('from post app',product) 
     
-    console.log("user added",req.body.username)
-    users.push( req.body.username)
-    console.log("here,users",users)
-   // res.send(' user added: '+req.body.username)
+//     console.log("user added",req.body.username)
+//     users.push( req.body.username)
+//     console.log("here,users",users)
+//    // res.send(' user added: '+req.body.username)
     res.redirect('/')
 }
 
@@ -26,9 +29,10 @@ exports.PostAddProduct=(req,res)=>{
 exports.getProducts=(req,res,next)=>{
     // res.sendFile(path.join(__dirname,'../','views','user.html'))
     //console.log("here at users",routes.users)
+    const products=Product.fetchAll()
     
-    console.log('data',users)
-    res.render('user',{data: users})  
+    console.log('data',products)
+    res.render('user',{data: products})  
   
 
 }
