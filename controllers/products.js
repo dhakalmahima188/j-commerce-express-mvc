@@ -46,3 +46,21 @@ exports.getProducts=(req,res,next)=>{
   
 
 }
+
+
+exports.getAdminProducts=(req,res,next)=>{
+    // res.sendFile(path.join(__dirname,'../','views','user.html'))
+    //console.log("here at users",routes.users)
+    // const products=Product.fetchAll()
+    
+    // console.log('data',products)
+    // res.render('user',{data: products})  
+    Product.fetchAll((products)=>{
+        res.render('admin/products',{
+            data: products,
+            title:'admin',
+        })  //now we get proyduct
+    })
+  
+
+}

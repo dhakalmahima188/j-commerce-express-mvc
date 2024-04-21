@@ -16,6 +16,7 @@ module.exports = class Product {
   }
 
   save() {
+    this.id = Math.random().toString();
     // products.push(this)
     fs.readFile(p, (err, fileContent) => {
       let products = [];
@@ -50,4 +51,14 @@ module.exports = class Product {
       }
     });
   }
+
+  static findById(id, cb) {
+    fs.readFile(p, (err, fileContent) => {
+      const products = JSON.parse(fileContent);
+      const product = products.find((p) => p.id == id);
+      console.log("PRODUCT", product)
+      cb(product);
+    });
+  }
 };
+

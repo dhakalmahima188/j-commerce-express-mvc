@@ -11,9 +11,12 @@ const productsController = require('../controllers/products')
 
 //middlewares
 
+
 router.get('/add',productsController.getAddProduct)
 
 router.post('/products',productsController.PostAddProduct)
+
+router.get('/aproducts',productsController.getAdminProducts)
  
 // module.exports={router: router, users: users}; 
 
