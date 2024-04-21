@@ -9,12 +9,11 @@ const path = require('path')
 const productsController = require('../controllers/products')
 
 
-
 //middlewares
 
 router.get('/add',productsController.getAddProduct)
 
-router.post('/users',productsController.PostAddProduct)
+router.post('/products',productsController.PostAddProduct)
  
 // module.exports={router: router, users: users}; 
 

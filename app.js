@@ -13,18 +13,20 @@ app.set('views','views')
 
 
 const adminRoutes=require('./routes/admin.js')
-const userRoutes=require('./routes/user.js')
-console.log(adminRoutes.users)
+const shopRoutes=require('./routes/shop.js')
+
+// console.log(adminRoutes.users)
 app.use(bodyParser.urlencoded({ extended:true}))
 
 app.use('/admin',adminRoutes)
-app.use('/',userRoutes)
+app.use('/',shopRoutes)
 app.use(express.static(path.join(__dirname,'public')))
+
 
 
 app.use((req,res,next)=>{
 
-    res.status(404).send("Page Not Found")
+    res.render('404')
     //res.send('this always runs dhakal')
     //next()
 })
