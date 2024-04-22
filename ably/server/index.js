@@ -1,0 +1,59 @@
+const http = require ("http")
+const {WebSocketServer} = require ("ws")
+const url = require ("url")
+const uuid = require ("uuid")
+
+
+const server = http.createServer ((req, res) => {
+    res.end ("I am connected")
+})
+
+
+const wss = new WebSocketServer({server})
+const connections = { }
+const users={ }
+
+const handleMessage=((bytes,uuid)=>{
+    console.log(bytes)
+    const message= JSON.parse(bytes.toString())
+    console.log(message)
+
+    //user.state.x=message.x 
+    //user.statey=message.y
+    //user.state=message
+
+})
+
+const handleClose = ((uuid)=>{
+
+})
+
+wss.on("connection",(connection,request,err) => {
+    //ws://localhost:8000?name=mahima
+    try{
+    const { username } = url.parse(request.url,true).query
+    const useruuid =  uuid.v4()
+    console.log(useruuid,username)
+    connections[uuid]=connection
+  
+
+    users[uuid]={
+        username ,
+        state:{}
+    }
+
+    connection.on('message',message=>handleMessage(message,uuid))   
+    connection.on('close',close=>handleClose(uuid))
+
+    // console.log(connections)
+}
+    catch(err){
+        console.log(err)
+    }
+    
+})
+
+
+server.listen (4000, () => {
+    console.log ("Server is running on port 4000")
+})
