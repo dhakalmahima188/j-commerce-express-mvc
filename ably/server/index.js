@@ -1,7 +1,7 @@
 const http = require ("http")
 const {WebSocketServer} = require ("ws")
 const url = require ("url")
-const uuid = require ("uuid")
+const uuidv4 = require ("uuid").v4
 
 
 const server = http.createServer ((req, res) => {
@@ -16,8 +16,8 @@ const users={ }
 const broadcast=()=>{
     Object.keys(connections).forEach(uuid=>{
         const connection = connections[uuid]
-        const message = JSON.stringify(users)
-        connection.send(message)
+        const usrs = JSON.stringify(users)
+        connection.send(usrs)
     })
 }
 
@@ -49,7 +49,7 @@ wss.on("connection",(connection,request,err) => {
     //ws://localhost:8000?name=mahima
     try{
     const { username } = url.parse(request.url,true).query
-    const useruuid =  uuid.v4()
+    const uuid =  uuidv4()
     // console.log(useruuid,username)
     connections[uuid]=connection  
   

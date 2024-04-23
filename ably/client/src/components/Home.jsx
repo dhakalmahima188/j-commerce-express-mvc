@@ -5,8 +5,6 @@ import throttle from "lodash.throttle"
 
 
 
-
-
 const renderUsersList = users => {
   return (
     <ul>
@@ -35,6 +33,7 @@ export function Home({ username }) {
     sendJsonMessage({
       x: 0, y: 0
     })
+    
     window.addEventListener('mousemove', e => {
       sendJsonMessageThrottled.current({ //limit //to match to useRef
         x: e.clientX,
