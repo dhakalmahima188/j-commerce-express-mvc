@@ -13,18 +13,34 @@ const wss = new WebSocketServer({server})
 const connections = { }
 const users={ }
 
-const handleMessage=((bytes,uuid)=>{
-    console.log(bytes)
-    const message= JSON.parse(bytes.toString())
-    console.log(message)
+const broadcast=()=>{
+    Object.keys(connections).forEach(uuid=>{
+        const connection = connections[uuid]
+        const message = JSON.stringify(users)
+        connection.send(message)
+    })
+}
 
+const handleMessage=((bytes,uuid)=>{
+    // console.log(bytes)
+    const message= JSON.parse(bytes.toString())
+ 
+    const user = users[uuid]
+    user.state=message
+
+    broadcast()
     //user.state.x=message.x 
     //user.statey=message.y
     //user.state=message
 
+    console.log(`${user} updated the state: ${message}`)
+
 })
 
 const handleClose = ((uuid)=>{
+    delete connections[uuid]
+    delete users[uuid]
+    console.log(users[uuid], ' disconnected')
 
 })
 
@@ -33,8 +49,8 @@ wss.on("connection",(connection,request,err) => {
     try{
     const { username } = url.parse(request.url,true).query
     const useruuid =  uuid.v4()
-    console.log(useruuid,username)
-    connections[uuid]=connection
+    // console.log(useruuid,username)
+    connections[uuid]=connection  
   
 
     users[uuid]={
