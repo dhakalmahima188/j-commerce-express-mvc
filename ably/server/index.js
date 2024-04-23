@@ -23,7 +23,7 @@ const broadcast=()=>{
 
 const handleMessage=((bytes,uuid)=>{
     // console.log(bytes)
-    const message= JSON.parse(bytes.toString())
+    const message= JSON.stringify(JSON.parse(bytes.toString()))
  
     const user = users[uuid]
     user.state=message
@@ -33,13 +33,14 @@ const handleMessage=((bytes,uuid)=>{
     //user.statey=message.y
     //user.state=message
 
-    console.log(`${user} updated the state: ${message}`)
+    console.log(`${user.username} updated the state: ${message}`)
 
 })
 
 const handleClose = ((uuid)=>{
     delete connections[uuid]
     delete users[uuid]
+    broadcast()
     console.log(users[uuid], ' disconnected')
 
 })
