@@ -1,4 +1,5 @@
 const Product=require('../models/product')
+const Cart=require('../models/cart')
 
 exports.getProducts=((req,res)=>{
     Product.fetchAll(product=>{
@@ -36,6 +37,19 @@ exports.getOrders=((req,res)=>{
     title :'orders',
     path:'/orders'})
     })
+
+
+exports.postCart=((req,res)=>{
+        productId= req.body.productId
+        Product.findById(productId,(product)=>{
+            console.log(productId,product.price,product.title)
+            Cart.addProduct(productId,product.price,product.title)
+        })
+        console.log("here",productId)
+        res.redirect('/cart')
+    })
+
+
 
  exports.getCheckout=((req,res)=>{
         res.render('shop/checkout',

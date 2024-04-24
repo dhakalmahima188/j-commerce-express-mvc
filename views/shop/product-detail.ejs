@@ -7,12 +7,14 @@
     <main>
         <div class="product-detail">
             <h1><%= product.title %></h1>
+            <h1><%= product.id %></h1>
             <p><%= product.description %></p>
             <p><strong>$<%= product.price %></strong></p>
             <img src="<%= product.imageUrl %>" alt="<%= product.title %>">
             <form action="/cart" method="POST">
                 <input type="hidden" name="productId" value="<%= product.id %>">
                 <button class="btn" type="submit">Add to Cart</button>
+                
             </form>
         </div>
     </main>
