@@ -1,0 +1,21 @@
+<!-- <%- include('../includes/head.ejs') %>
+
+
+<body>
+    <%- include('../includes/navigation.ejs') %>
+
+    <main>
+        <% if (data.length > 0) { %>
+            <div class="grid">
+                <h1>Your Cart</h1>
+                <% for (let item of data) { %>
+                   <%= item.title %>
+                   <%= item.id %>
+                   <%=item.qty %>
+                <% } %>
+            </div>
+        <% } else { %>
+            <h1>No Products Found!</h1>
+        <% } %>
+    </main>
+<%- include('../includes/end.ejs') %> -->

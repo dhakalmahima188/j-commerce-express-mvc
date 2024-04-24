@@ -1,0 +1,52 @@
+/* Main content area */
+main {
+    padding: 20px;
+    max-width: 1200px;
+    margin: auto;
+    background: #fff;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+/* Grid container for product items */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Individual product styling */
+.product {
+    border: 1px solid #ccc;
+    padding: 10px;
+    border-radius: 5px;
+    background: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 5px;
+}
+
+.product-id, .product-title, .product-qty {
+    font-size: 1em;
+    color: #333;
+}
+
+/* Styling for total price display */
+.total-price {
+    font-size: 1.2em;
+    font-weight: bold;
+    color: #d35400;
+    padding: 10px 0;
+    text-align: right;
+    width: 100%;
+}
+
+/* Style when no products are found */
+h1 {
+    text-align: center;
+    color: #555;
+    margin-top: 20px;
+}

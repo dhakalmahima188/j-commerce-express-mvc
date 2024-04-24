@@ -11,12 +11,12 @@ module.exports = class Cart {
         products: [],
         totalPrice: 0
       }
-      console.log("length",fileContent.length)
+    //  console.log("length",fileContent.length)
       if (!err && fileContent.length>0) {
         try {
             
             cart = JSON.parse(fileContent);
-            console.log("cart",cart)
+          //  console.log("cart",cart)
           } catch (e) {
             console.error('Failed to parse cart JSON:', e);
             return;
@@ -27,19 +27,19 @@ module.exports = class Cart {
         product => product.id === id
       )
 
-      console.log("existingProductIndex",existingProductIndex)
+      //console.log("existingProductIndex",existingProductIndex)
       let updateProduct
 
 
       if (existingProductIndex>=0) {
         
         updateProduct = { ...cart.products[existingProductIndex] }
-        console.log("up",updateProduct,updateProduct.qty)
+        //console.log("up",updateProduct,updateProduct.qty)
         updateProduct.qty += 1
         cart.products[existingProductIndex] = updateProduct; 
       } else {
         updateProduct = { id: id, qty: 1 ,title : title}
-        console.log("updateProduct",updateProduct)
+        //console.log("updateProduct",updateProduct)
         cart.products.push(updateProduct)
       }
       cart.totalPrice=cart.totalPrice+Number(productPrice)
@@ -49,6 +49,24 @@ module.exports = class Cart {
 
       console.log(updateProduct)
     })
+  }
+
+  
+  static getAllCart(callback) {
+    fs.readFile(p, (err, fileContent) => {
+      if (err) {
+        console.error('Failed to read file:', err);
+        callback(null);  
+      } else {
+        try {
+          const cart = JSON.parse(fileContent);  
+          callback(cart);  
+        } catch (e) {
+          console.error('Failed to parse cart JSON:', e);
+          callback(null);
+        }
+      }
+    });
   }
 }
 
