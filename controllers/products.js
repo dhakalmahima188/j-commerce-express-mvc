@@ -98,8 +98,7 @@ exports.deleteProduct=(req,res)=>{
     
     const productid = req.params.productid
     console.log("delete me",productid)
-    const deleteProduct = new Product(productid)
-    deleteProduct.delete()
-    res.redirect("/admin/aproducts")
+    Product.deletebyId(productid)
+    res.redirect("/admin/aproducts") 
     
 }

@@ -53,15 +53,15 @@ module.exports = class Product {
     }
   }
 
-  delete(){
-    if(this.id){
+  static deletebyId(id){
+    if(id){
 
       fs.readFile(p, (err, fileContent) => {
         let products = [];
         if (!err && fileContent.length > 0) {
           products = JSON.parse(fileContent);
         }
-        const updatedProducts = products.filter((e)=>e.id!=this.id);
+        const updatedProducts = products.filter((e)=>e.id!=id);
      
         fs.writeFile(p, JSON.stringify(updatedProducts), (err) => {
           console.log(err);

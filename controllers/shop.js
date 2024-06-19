@@ -31,7 +31,7 @@ exports.getCart = (req, res) => {
     res.render("shop/cart", {
       title: "cart",
       products : item.products,
-      totalPrice : item.totalPrice
+      totalPrice : item.totalPrice 
     });
   });
 };
