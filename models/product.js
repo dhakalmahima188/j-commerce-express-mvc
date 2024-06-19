@@ -8,7 +8,8 @@ console.log(p);
 const products = [];
 
 module.exports = class Product {
-  constructor(title,imageUrl,price,description) {
+  constructor(id,title,imageUrl,price,description) {
+    this.id = id;
     this.title = title;
     this.imageUrl=imageUrl,
     this.price=price,
@@ -16,6 +17,23 @@ module.exports = class Product {
   }
 
   save() {
+
+    if(this.id){
+      fs.readFile(p, (err, fileContent) => {
+        let products = [];
+        if (!err && fileContent.length > 0) {
+          products = JSON.parse(fileContent);
+        }
+        const existingProductIndex = products.findIndex((p) => p.id == this.id);
+        const updatedProducts = [...products];
+        updatedProducts[existingProductIndex] = this;
+        fs.writeFile(p, JSON.stringify(updatedProducts), (err) => { 
+          console.log(err);
+        });
+      }
+      );
+    }else{
+
     this.id = Math.random().toString();
     // products.push(this)
     fs.readFile(p, (err, fileContent) => {
@@ -29,7 +47,7 @@ module.exports = class Product {
         console.log(err);
       }); //converts JavaScript objects into strings.
     });
-  }
+  }}
 
   static fetchAll(cb) {
     //esle haina return garne

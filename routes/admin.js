@@ -16,6 +16,12 @@ router.get('/add',productsController.getAddProduct)
 
 router.post('/products',productsController.PostAddProduct)
 
+router.get('/edit-product/:productid',productsController.EditProduct)
+router.post('/edit-product',productsController.postEditProduct)
+
+
+
+
 router.get('/aproducts',productsController.getAdminProducts)
  
 // module.exports={router: router, users: users}; 

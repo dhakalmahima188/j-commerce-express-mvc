@@ -13,12 +13,12 @@ exports.getAddProduct=(req,res)=>{
   
 }
 
-exports.PostAddProduct=(req,res)=>{
+exports.PostAddProduct=(req,res)=>{ 
     const title =req.body.title
     const imageUrl=req.body.url
     const price =req.body.price
     const description = req.body.description
-    const product = new Product(title,imageUrl,price,description)
+    const product = new Product(null,title,imageUrl,price,description)
     product.save()
     // console.log('from post app',product) 
     
@@ -63,4 +63,33 @@ exports.getAdminProducts=(req,res,next)=>{
     })
   
 
+}
+
+exports.EditProduct=(req,res)=>{  
+    const productid = req.params.productid
+    const editmode = req.query.edit 
+    if (!editmode){
+        return res.redirect('/')
+    }
+    Product.findById(productid,product=>{  
+
+    console.log('editmode',editmode)
+    console.log('productid',productid)
+    res.render('admin/editproduct',{
+        title : 'editproduct',
+        path : '/admin/edit-product',
+        editmode : editmode,
+        product : product
+    })})}
+
+exports.postEditProduct=(req,res)=>{
+    const productid = req.body.id
+    const updatedtitle = req.body.title
+    const updatedimageUrl = req.body.url
+    const updatedprice = req.body.price
+    const updateddescription = req.body.description
+    console.log(productid,updatedtitle)
+    const updatedproduct = new Product(productid,updatedtitle,updatedimageUrl,updatedprice,updateddescription)
+    updatedproduct.save()
+    res.redirect('/admin/aproducts')
 }
