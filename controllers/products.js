@@ -93,3 +93,13 @@ exports.postEditProduct=(req,res)=>{
     updatedproduct.save()
     res.redirect('/admin/aproducts')
 }
+
+exports.deleteProduct=(req,res)=>{
+    
+    const productid = req.params.productid
+    console.log("delete me",productid)
+    const deleteProduct = new Product(productid)
+    deleteProduct.delete()
+    res.redirect("/admin/aproducts")
+    
+}

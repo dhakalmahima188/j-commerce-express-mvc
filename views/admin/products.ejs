@@ -23,7 +23,7 @@
                         <div class="card__actions">
                             <button class="btn">
                                 <a href="/admin/edit-product/<%= item.id %>?edit=true">Editt </a></button> 
-                                <form action="/admin/delete-product" method="POST">
+                                <form action="/admin/delete-product/<%= item.id %>" method="POST">
                                     <button class="btn" type = "submit">Delete</button>
 
 

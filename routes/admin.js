@@ -18,6 +18,7 @@ router.post('/products',productsController.PostAddProduct)
 
 router.get('/edit-product/:productid',productsController.EditProduct)
 router.post('/edit-product',productsController.postEditProduct)
+router.post('/delete-product/:productid',productsController.deleteProduct)
 
 
 

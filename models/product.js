@@ -8,7 +8,7 @@ console.log(p);
 const products = [];
 
 module.exports = class Product {
-  constructor(id, title, imageUrl, price, description) {
+  constructor(id, title, imageUrl, price, description) { 
     this.id = id;
     this.title = title;
     (this.imageUrl = imageUrl),
@@ -52,6 +52,26 @@ module.exports = class Product {
       });
     }
   }
+
+  delete(){
+    if(this.id){
+
+      fs.readFile(p, (err, fileContent) => {
+        let products = [];
+        if (!err && fileContent.length > 0) {
+          products = JSON.parse(fileContent);
+        }
+        const updatedProducts = products.filter((e)=>e.id!=this.id);
+     
+        fs.writeFile(p, JSON.stringify(updatedProducts), (err) => {
+          console.log(err);
+        });
+      });
+    }
+
+    }
+
+  
 
   static fetchAll(cb) {
     //esle haina return garne
